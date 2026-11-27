@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface TipoMovimientoProductoRepository extends JpaRepository<TipoMovimientoProducto,TipoMovimientoProductoId> {
-    Optional<TipoMovimientoProducto> findByNegocioIdAndCodigoAndActivoTrue(UUID negocioId,String codigo);
+public interface TipoMovimientoProductoRepository
+        extends JpaRepository<TipoMovimientoProducto, TipoMovimientoProductoId> {
+    Optional<TipoMovimientoProducto> findByNegocioIdAndCodigoAndActivoTrue(
+            UUID negocioId, String codigo);
 }

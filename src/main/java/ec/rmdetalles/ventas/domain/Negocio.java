@@ -11,8 +11,7 @@ import java.util.UUID;
 @Table(name = "negocios", schema = "rm_detalles")
 public class Negocio {
 
-    @Id
-    private UUID id;
+    @Id private UUID id;
 
     @Column(nullable = false, unique = true, length = 60)
     private String codigo;
@@ -20,8 +19,7 @@ public class Negocio {
     @Column(nullable = false)
     private boolean activo;
 
-    protected Negocio() {
-    }
+    protected Negocio() {}
 
     public UUID getId() {
         return id;

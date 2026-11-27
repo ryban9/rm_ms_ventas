@@ -1,1 +1,7 @@
-package ec.rmdetalles.ventas.service; public class ResourceNotFoundException extends RuntimeException{public ResourceNotFoundException(String message){super(message);}}
+package ec.rmdetalles.ventas.service;
+
+public class ResourceNotFoundException extends RuntimeException {
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
+}
