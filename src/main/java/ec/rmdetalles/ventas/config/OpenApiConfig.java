@@ -151,6 +151,9 @@ public class OpenApiConfig {
     }
 
     private String permission(String method, String path) {
+        if(path.endsWith("/cotizar"))return "VENTAS_REGISTRAR o VENTAS_CORREGIR";
+        if(path.endsWith("/anular"))return "VENTAS_ANULAR";
+        if(path.endsWith("/corregir"))return "VENTAS_CORREGIR";
         return "GET".equals(method) ? "VENTAS_CONSULTAR" : "VENTAS_REGISTRAR";
     }
 }

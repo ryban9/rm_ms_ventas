@@ -26,9 +26,18 @@ public class VentaController {
         return service.obtener(id);
     }
 
+    @GetMapping("/opciones")
+    public OpcionesVentaResponse opciones() { return service.opciones(); }
+    @PostMapping("/cotizar")
+    public CotizacionVentaResponse cotizar(@Valid @RequestBody VentaRequest request){return service.cotizar(request);}
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public VentaResponse registrar(@Valid @RequestBody VentaRequest request) {
         return service.registrar(request);
     }
+    @PostMapping("/{id}/anular")
+    public VentaResponse anular(@PathVariable UUID id,@Valid @RequestBody AnularVentaRequest request){return service.anular(id,request.motivo());}
+    @PostMapping("/{id}/corregir")
+    public VentaResponse corregir(@PathVariable UUID id,@Valid @RequestBody CorregirVentaRequest request){return service.corregir(id,request);}
 }

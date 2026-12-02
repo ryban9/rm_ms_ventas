@@ -12,4 +12,10 @@ public record VentaRequest(
         @Size(max = 20) String metodoPago,
         @NotNull @PositiveOrZero @Digits(integer = 10, fraction = 2) BigDecimal descuento,
         @Size(max = 5000) String observaciones,
-        @NotEmpty List<@Valid DetalleVentaRequest> detalles) {}
+        @NotEmpty @Size(max=200) List<@Valid DetalleVentaRequest> detalles,
+        Boolean aplicaIva,
+        @Pattern(regexp="RETIRO|DOMICILIO") String tipoEntrega,
+        @Size(max=120) String ciudadEntrega,
+        @Size(max=500) String direccionEntrega,
+        @PositiveOrZero @Digits(integer=10,fraction=2) BigDecimal costoEnvio,
+        @Pattern(regexp="[a-f0-9]{64}") String cotizacionHuella) {}

@@ -8,6 +8,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface ValidacionVentaRepository extends JpaRepository<Venta, UUID> {
+    @Query(value="SELECT nombres FROM rm_detalles.clientes WHERE id=:id AND negocio_id=:n",nativeQuery=true)
+    Optional<String> clienteNombre(@Param("id") UUID clienteId,@Param("n") UUID negocioId);
+    @Query(value="SELECT valor #>> '{}' FROM rm_detalles.configuraciones_negocio WHERE negocio_id=:n AND clave='ventas.iva_porcentaje'",nativeQuery=true)
+    Optional<String> ivaPorcentaje(@Param("n") UUID negocioId);
     @Query(
             value =
                     "SELECT EXISTS(SELECT 1 FROM rm_detalles.clientes c WHERE c.id=:id AND c.negocio_id=:n AND c.activo=TRUE)",
